@@ -65,7 +65,7 @@ Seleziona un evento di latenza nella colonna *Gravità* per aprire il pannello d
 
 La disponibilità dell'analisi AI dipende dalla configurazione del tuo account. Se l'AI gestita da NetApp è abilitata, puoi eseguire l'analisi AI senza configurare Bedrock. L'analisi AI non è disponibile se viene raggiunto il limite di credito mensile o se il tuo amministratore disabilita le funzionalità AI.
 
-* *Base*: Mostra i risultati di un'analisi automatica. Se collegato al file system, visualizza una ripartizione dei componenti e indica quale sta causando il ritardo. Se non esiste alcun collegamento, ti viene chiesto di aggiungerne uno. Viene visualizzato un grafico interattivo della latenza delle metriche di CloudWatch per il volume interessato. Mostra metriche di lettura o scrittura, a seconda di quale allarme ha attivato l'evento. Puoi scegliere intervalli di tempo diversi e usare un filtro per visualizzare tutte le operazioni, solo lettura, solo scrittura o operazioni sui metadati.
+* *Base*: mostra i risultati di un'analisi automatica. Se è collegato al file system, visualizza una ripartizione dei componenti e mostra quale sta causando il ritardo. Se non esiste alcun collegamento, ti viene chiesto di aggiungerne uno. Per i volumi di protezione dei dati (DP), la ripartizione dei componenti non è disponibile. Viene visualizzato un grafico interattivo della latenza delle metriche di CloudWatch per il volume interessato. Mostra le metriche di lettura o di scrittura, a seconda dell'allarme che ha attivato l'evento. Puoi scegliere intervalli di tempo diversi e utilizzare un filtro per visualizzare tutte le operazioni, quelle di lettura, di scrittura o dei metadati.
 * *Analisi tramite IA*: Mostra un'indagine più approfondita per determinare la causa principale specifica e le potenziali misure correttive.
 * *Analisi dettagliata della latenza*: mostra grafici interattivi delle metriche di CloudWatch per il volume interessato. Questi grafici visualizzano latenza, IOPS e throughput nel tempo. Mostrano metriche di lettura o scrittura, a seconda dell'allarme che ha attivato l'evento. Puoi scegliere diversi intervalli di tempo e usare un filtro per visualizzare tutte le operazioni, quelle di lettura, di scrittura o relative ai metadati.
 
@@ -85,7 +85,7 @@ Per istruzioni dettagliate sull'utilizzo dei grafici, vedi link:task-analyze-lat
 Esamina i risultati, tra cui:
 
 +
-** Possibile spiegazione della causa principale
+** Spiegazione della potenziale causa principale, che verifica la presenza di cause relative a FlexCache, pool di capacità e file system, limiti di throughput e IOPS, utilizzo elevato di SSD, saturazione in scrittura e altri volumi che utilizzano le stesse risorse.
 ** Elenco dei client EC2 interessati
 ** Misure di risanamento raccomandate
 
@@ -94,6 +94,22 @@ Esamina i risultati, tra cui:
 . Per aggiornare i risultati, seleziona *Run analysis again*. Per il volume viene avviata una nuova analisi e il pannello si aggiorna al termine dell'analisi.
 . Segui i passaggi consigliati per risolvere il problema di latenza.
 . Dopo aver apportato le modifiche, controlla la tabella degli eventi di latenza per verificare che il problema sia stato risolto.
+
+
+
+
+[[track-volumes-for-automatic-analysis]]
+== Tieni traccia dei volumi per l'analisi automatica
+
+I volumi monitorati vengono analizzati automaticamente tramite intelligenza artificiale quando viene rilevato un evento di latenza, così puoi esaminarne la causa senza dover avviare un'analisi.
+
+* Per monitorare i volumi, seleziona uno o più volumi e contrassegnali come monitorati. Per interrompere il monitoraggio, deselezionali.
+* I volumi monitorati mostrano un indicatore di monitoraggio accanto all'indicatore di analisi AI. Puoi filtrare la tabella per mostrare solo i volumi monitorati.
+* I risultati delle analisi vengono conservati per 72 ore, comprese le analisi manuali. I risultati delle analisi automatiche mostrano un timestamp e vengono visualizzati nella sezione *AI analysis* del pannello di destra e nella pagina di analisi dettagliata.
+* L'analisi automatica viene eseguita nuovamente solo quando si verifica un nuovo evento di latenza o sono trascorse 24 ore dall'ultima analisi.
+* Se esegui un'analisi manualmente, sostituisce i risultati correnti.
+* I volumi tracciati vengono deselezionati automaticamente dopo 30 giorni.
+* Le email di notifica includono i risultati delle analisi automatiche.
 
 
 
